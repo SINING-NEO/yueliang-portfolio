@@ -822,12 +822,12 @@ const P = [
 let uid = 0;
 function charmSVG(){
   const i = ++uid;
-  // Soft bow + AI neural heart — girlies × machine learning
+  // Soft bow + sparkly AI badge chip — girlies × machine learning
   return `<svg viewBox="0 0 200 200" fill="none">
   <defs>
     <linearGradient id="bow${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB7D5"/><stop offset=".45" stop-color="#C9B6FF"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
     <linearGradient id="chip${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6FB"/><stop offset="1" stop-color="#E8DEFF"/></linearGradient>
-    <linearGradient id="heart${i}" x1=".2" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#FF8FBF"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
+    <linearGradient id="badge${i}" x1=".15" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#FFB7D5"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
     <filter id="soft${i}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
   <!-- orbit dots -->
@@ -836,24 +836,25 @@ function charmSVG(){
   <circle cx="172" cy="132" r="3" fill="#7C5CFF" opacity=".7"/>
   <circle cx="40" cy="148" r="2.4" fill="#FFB7D5" opacity=".8"/>
   <!-- neural links -->
-  <path d="M70 78 L100 96 L130 78 M100 96 L100 128 M78 118 L100 128 L122 118" stroke="#B9A8FF" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+  <path d="M70 78 L100 96 L130 78 M100 96 L100 118" stroke="#B9A8FF" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
   <circle cx="70" cy="78" r="4" fill="#FF8FBF"/><circle cx="130" cy="78" r="4" fill="#7C5CFF"/>
-  <circle cx="78" cy="118" r="3.4" fill="#C9B6FF"/><circle cx="122" cy="118" r="3.4" fill="#FFB7D5"/>
+  <circle cx="100" cy="96" r="3.6" fill="#C9B6FF"/>
   <!-- bow -->
   <g filter="url(#soft${i})">
     <path d="M100 72 C86 52 58 48 48 66 C40 80 58 92 78 88 C88 86 96 80 100 72 Z" fill="url(#bow${i})"/>
     <path d="M100 72 C114 52 142 48 152 66 C160 80 142 92 122 88 C112 86 104 80 100 72 Z" fill="url(#bow${i})"/>
     <ellipse cx="100" cy="74" rx="12" ry="14" fill="#FFE6F2" stroke="#E2DAFF" stroke-width="1"/>
-    <path d="M100 86 v34" stroke="url(#bow${i})" stroke-width="7" stroke-linecap="round"/>
-    <path d="M100 108 C90 118 84 132 88 142 M100 108 C110 118 116 132 112 142" stroke="url(#bow${i})" stroke-width="6" stroke-linecap="round"/>
+    <path d="M100 86 v28" stroke="url(#bow${i})" stroke-width="7" stroke-linecap="round"/>
+    <path d="M100 102 C90 112 84 126 88 136 M100 102 C110 112 116 126 112 136" stroke="url(#bow${i})" stroke-width="6" stroke-linecap="round"/>
   </g>
-  <!-- AI chip heart -->
-  <g transform="translate(100 128)">
-    <path d="M0 -10 C-8 -22 -28 -18 -28 -2 C-28 14 0 30 0 30 C0 30 28 14 28 -2 C28 -18 8 -22 0 -10 Z" fill="url(#heart${i})" opacity=".95"/>
-    <rect x="-11" y="-6" width="22" height="16" rx="3" fill="url(#chip${i})" stroke="#5B3F9E" stroke-width="1.2"/>
-    <path d="M-7 -2 h14 M-7 2 h14 M-7 6 h10" stroke="#7C5CFF" stroke-width="1.3" stroke-linecap="round"/>
-    <circle cx="-5" cy="-2" r="1.3" fill="#FF8FBF"/><circle cx="5" cy="2" r="1.3" fill="#5B3F9E"/>
-    <text x="0" y="20" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" letter-spacing="1.5" fill="#5B3F9E">AI ♡</text>
+  <!-- AI badge chip (no heart) -->
+  <g transform="translate(100 138)">
+    <rect x="-26" y="-18" width="52" height="36" rx="12" fill="url(#badge${i})" opacity=".95"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="5" fill="url(#chip${i})" stroke="#5B3F9E" stroke-width="1.2"/>
+    <path d="M-12 -4 h24 M-12 0 h24 M-12 4 h16" stroke="#7C5CFF" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="-8" cy="-4" r="1.4" fill="#FF8FBF"/><circle cx="8" cy="0" r="1.4" fill="#5B3F9E"/>
+    <path d="M22 -16 l2.2 5.2 5.5.4-4.2 3.6 1.3 5.4L22 -0.6l-4.8 2.8 1.3-5.4-4.2-3.6 5.5-.4z" fill="#FFE6F2" stroke="#C9B6FF" stroke-width=".6"/>
+    <text x="0" y="28" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" letter-spacing="1.6" fill="#5B3F9E">AI · YL</text>
   </g>
   </svg>`;
 }
