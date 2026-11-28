@@ -251,7 +251,7 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 
 /* ---------- About ---------- */
 .about{position:relative;padding:clamp(40px,6vh,80px) clamp(18px,4vw,48px) 40px;scroll-margin-top:var(--nav);background:linear-gradient(180deg,var(--paper),var(--ice))}
-.index,.thanks,.catbreak,.case{scroll-margin-top:calc(var(--nav) + 8px)}
+.thanks,.catbreak,.case{scroll-margin-top:calc(var(--nav) + 8px)}
 .about > .eyebrow{max-width:1180px;margin:0 auto 10px;padding:0 2px}
 .about-layout{position:relative;max-width:1180px;margin:0 auto;min-height:1000px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"who disc sheet";align-items:start;gap:12px 18px}
 .about-layout > .disc{grid-area:disc;width:min(560px,100%);margin:48px auto 0;position:relative;z-index:1}
@@ -274,29 +274,6 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 .sheet b{font-weight:500;color:var(--ink)}
 .sheet a{text-decoration:none}
 .sheet a:hover{color:var(--indigo);text-decoration:underline;text-underline-offset:3px}
-
-/* ---------- Index / table of content ---------- */
-.index{padding:20px clamp(18px,5vw,72px) 80px;background:var(--ice)}
-.toc-stage{position:relative;max-width:980px;margin:0 auto 20px;min-height:640px}
-.toc-stage .disc{width:min(560px,70vw);margin:80px auto 0}
-.toc-title{position:absolute;left:50%;top:18px;transform:translateX(-50%);margin:0;text-align:center;font-size:clamp(3.2rem,7.4vw,6.4rem);font-weight:400;letter-spacing:-.01em;line-height:.9;z-index:2;width:min(640px,90vw);text-shadow:0 2px 18px var(--readable)}
-.orbit{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;text-align:center;text-decoration:none;font-family:var(--display);font-weight:400;font-size:clamp(1.15rem,2vw,1.55rem);letter-spacing:-.01em;line-height:1.1;background:none;border:0;transition:transform .25s,color .25s}
-.orbit span{display:block;margin:0;font-family:var(--mono);font-weight:500;font-size:.68rem;letter-spacing:.14em;line-height:1;color:var(--muted)}
-.orbit:hover{color:var(--violet)}
-.orbit:hover span{color:var(--violet)}
-.o1{left:0;top:50%;transform:translateY(-50%)}
-.o1:hover{transform:translateY(calc(-50% - 3px))}
-.o2{left:50%;bottom:8px;transform:translateX(-50%)}
-.o2:hover{transform:translateX(-50%) translateY(-3px)}
-.o3{right:0;top:50%;transform:translateY(-50%)}
-.o3:hover{transform:translateY(calc(-50% - 3px))}
-.toc-list{max-width:980px;margin:28px auto 0;border-top:1px solid var(--line-strong)}
-.toc-list a{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.6fr);gap:16px;align-items:baseline;padding:16px 10px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s,color .25s,padding-left .25s}
-.toc-list a:hover,.toc-list a:focus-visible{background:var(--hover-fill);color:var(--hover-ink);padding-left:18px}
-.toc-list .no{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500;font-size:.9rem}
-.toc-list b{font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:0}
-.toc-list span{color:var(--muted)}
-.toc-list a:hover span,.toc-list a:focus-visible span{color:inherit;opacity:.8}
 
 /* ---------- Work ---------- */
 #work{padding:clamp(60px,9vh,110px) clamp(18px,5vw,72px) 40px;background:var(--paper)}
@@ -417,8 +394,6 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
   .sheet{order:2;margin-top:16px;justify-self:stretch}
   .who .bio{background:transparent;padding:0;border:0}
   .who .bio.big{padding:0}
-  .toc-stage{min-height:520px}
-  .o1,.o3{top:50%}
   .thanks-copy{grid-template-columns:1fr 1fr}
   .thanks-seal{width:clamp(210px,40vw,280px)}
 }
@@ -455,7 +430,7 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
   }
   .cover-veil{height:28vh}
 
-  .about,.index,#work,.thanks-top{padding-left:max(18px, env(safe-area-inset-left));padding-right:max(18px, env(safe-area-inset-right))}
+  .about,#work,.thanks-top{padding-left:max(18px, env(safe-area-inset-left));padding-right:max(18px, env(safe-area-inset-right))}
   .about{padding-top:clamp(28px,5vh,48px);padding-bottom:32px;overflow:hidden}
   .about-layout{gap:16px}
   .about-layout > .disc{order:2;width:min(220px,58vw);margin:8px auto;pointer-events:none}
@@ -464,17 +439,6 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
   .hello{font-size:clamp(3rem,14vw,4.2rem)}
   .polaroid,.polaroid:hover{width:min(170px,52vw);transform:none;margin-left:0}
   .dashi,.dashi:hover{margin:16px 0 0;width:min(120px,38vw);transform:none}
-
-  .index{padding-bottom:48px;overflow:hidden}
-  .toc-stage{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0}
-  .toc-title{order:0;position:static;transform:none;width:auto;text-align:left;font-size:clamp(2.4rem,11vw,3.4rem);margin:0 0 8px}
-  .toc-stage .disc{order:1;width:min(200px,52vw);margin:8px auto 16px;pointer-events:none}
-  .orbit{order:2;position:static;display:flex;flex-direction:row;align-items:baseline;gap:10px;margin:0;padding:12px 0;transform:none !important;min-width:0;width:100%;text-align:left;border-bottom:1px solid var(--line);font-size:1.2rem;min-height:48px}
-  .orbit span{margin:0;font-size:.62rem}
-  .o1,.o2,.o3,.o1:hover,.o2:hover,.o3:hover{left:auto;right:auto;top:auto;bottom:auto;transform:none}
-  .toc-list a{grid-template-columns:42px 1fr;gap:8px 12px;padding:14px 4px;min-height:56px}
-  .toc-list a span:last-child{grid-column:2}
-  .toc-list b{font-size:1.15rem}
 
   #work{padding-top:36px;padding-bottom:28px;overflow:hidden}
   .work-head{align-items:flex-start}
@@ -511,7 +475,7 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .case,.polaroid,.orbit,.disc-body,.disc-specular,.charm .float,.charm .orbit-ring,.charm .glint,.wave.is-idle .ch{animation:none;transition:none}
+  .case,.polaroid,.disc-body,.disc-specular,.charm .float,.charm .orbit-ring,.charm .glint,.wave.is-idle .ch{animation:none;transition:none}
   .case{opacity:1;transform:none}
   .disc-body{transform:rotate(-12deg)}
   .track{scroll-behavior:auto}
@@ -534,7 +498,6 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
   <div class="nav-end">
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#about">About</a>
-      <a href="#index">Index</a>
       <a href="#work">Work</a>
       <a href="#contact">Contact</a>
       <div class="resume">
@@ -638,26 +601,6 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
       </div>
     </div>
   </div>
-</section>
-
-<section class="index" id="index" aria-labelledby="toc-title">
-  <div class="toc-stage">
-    <h2 class="toc-title" id="toc-title">table of<br>content</h2>
-    <div class="disc" data-disc="index" style="--rpm:22" aria-hidden="true">
-      <div class="disc-shadow"></div>
-      <div class="disc-body">
-        <canvas class="disc-grooves" width="800" height="800"></canvas>
-        <div class="disc-edge"></div>
-        <div class="disc-label"><b>INDEX</b><small>side B</small></div>
-        <div class="disc-hole"></div>
-        <div class="disc-specular"></div>
-      </div>
-    </div>
-    <a class="orbit o1" href="#cat-data"><span>01</span>data</a>
-    <a class="orbit o2" href="#cat-ai"><span>02</span>AI &amp; ML</a>
-    <a class="orbit o3" href="#cat-web"><span>03</span>web</a>
-  </div>
-  <nav class="toc-list" id="toc-list" aria-label="Projects"></nav>
 </section>
 
 <section id="work" aria-labelledby="work-title">
@@ -978,10 +921,6 @@ function heroOf(p){
   return real ? real[0] : '';
 }
 
-/* ---- Table of content ---- */
-const toc = document.getElementById('toc-list');
-toc.innerHTML = P.map((p,i)=>`<a href="#p-${p.id}"><span class="no">${pad(i+1)}</span><b>${esc(p.title)}</b><span>${esc(p.one)}</span></a>`).join('');
-
 /* ---- Horizontal card track (browse mode) ---- */
 const track = document.getElementById('track');
 track.innerHTML = P.map((p)=>{
@@ -1132,7 +1071,7 @@ fromHash();
 
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
-  if(!a || a.hasAttribute('data-open') || a.classList.contains('orbit')) return;
+  if(!a || a.hasAttribute('data-open')) return;
   const href = a.getAttribute('href');
   if(!href || href === '#') return;
   const id = href.slice(1);
@@ -1147,18 +1086,6 @@ document.addEventListener('click', e => {
   scrollToEl(el);
   history.pushState(null, '', href);
 });
-
-/* orbit category links map to filters */
-document.querySelectorAll('.orbit').forEach(a => a.addEventListener('click', e => {
-  const href = a.getAttribute('href') || '';
-  const map = {'#cat-data':'data','#cat-ai':'ai','#cat-web':'web'};
-  const f = map[href];
-  if(!f) return;
-  e.preventDefault();
-  const btn = document.querySelector(`.filters [data-filter="${f}"]`);
-  btn?.click();
-  scrollToEl(document.getElementById('work'));
-}));
 
 /* ---- Theme toggle ---- */
 const root = document.documentElement;
