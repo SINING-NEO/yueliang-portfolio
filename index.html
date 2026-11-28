@@ -218,6 +218,28 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 .wave.is-hot .spark,.wave:focus-within .spark{opacity:.7}
 .spark svg{width:100%;height:100%}
 
+/* ---------- Desktop cursor FX ---------- */
+.cursor-root{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;translate:-50% -50%;will-change:transform,width,height,opacity}
+.cursor-dot{width:8px;height:8px;background:var(--violet);box-shadow:0 0 16px color-mix(in srgb, var(--violet) 55%, transparent);z-index:2;transition:width .2s,height .2s,background .2s,opacity .2s}
+.cursor-ring{width:36px;height:36px;border:1.5px solid color-mix(in srgb, var(--violet) 55%, transparent);z-index:1;opacity:.85;transition:width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),border-color .2s,opacity .2s,background .2s}
+.cursor-root.is-hot .cursor-dot{width:6px;height:6px;background:var(--indigo)}
+.cursor-root.is-hot .cursor-ring{width:52px;height:52px;border-color:var(--indigo);background:color-mix(in srgb, var(--violet) 10%, transparent)}
+.cursor-root.is-down .cursor-dot{width:14px;height:14px}
+.cursor-root.is-down .cursor-ring{width:28px;height:28px;opacity:.5}
+.cursor-spark{position:fixed;top:0;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;pointer-events:none;color:var(--violet);opacity:0;z-index:1;will-change:transform,opacity}
+.cursor-spark svg{width:100%;height:100%;display:block}
+@media (pointer:fine) and (hover:hover){
+  body.has-cursor,body.has-cursor *{cursor:none !important}
+  body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:text !important}
+}
+@media (pointer:coarse),(max-width:700px){
+  .cursor-root{display:none !important}
+}
+@media (prefers-reduced-motion:reduce){
+  .cursor-root{display:none !important}
+}
+
 /* ---------- Cover ---------- */
 .cover{position:relative;min-height:100vh;overflow:hidden;isolation:isolate;
   background:
@@ -504,6 +526,10 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 </style>
 </head>
 <body>
+<div class="cursor-root" id="cursorRoot" aria-hidden="true">
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+</div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#about">Skip to about</a>
 <header class="nav" id="nav">
@@ -698,6 +724,65 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = () => matchMedia('(max-width:700px)').matches;
+const finePointer = matchMedia('(pointer: fine) and (hover: hover)').matches;
+
+/* ---- Soft violet cursor + sparkle trail (desktop only) ---- */
+if(finePointer && !reduce && !isMobile()){
+  const root = document.getElementById('cursorRoot');
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  const STAR_C = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>';
+  document.body.classList.add('has-cursor');
+  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, lastSpark = 0;
+  const pool = [];
+  const sparkAt = (sx, sy) => {
+    let sp = pool.find(n => n.dataset.free === '1');
+    if(!sp){
+      sp = document.createElement('span');
+      sp.className = 'cursor-spark';
+      sp.innerHTML = STAR_C;
+      root.appendChild(sp);
+      pool.push(sp);
+    }
+    sp.dataset.free = '0';
+    const size = 7 + Math.random() * 7;
+    sp.style.width = sp.style.height = size + 'px';
+    sp.style.marginLeft = sp.style.marginTop = (-size / 2) + 'px';
+    sp.style.color = Math.random() > .45 ? 'var(--violet)' : '#FF8FBF';
+    sp.style.left = sx + 'px';
+    sp.style.top = sy + 'px';
+    const dx = (Math.random() - .5) * 28, dy = -14 - Math.random() * 22;
+    sp.animate([
+      { opacity: 0, transform: 'scale(.4) rotate(0deg)' },
+      { opacity: .9, transform: `translate(${dx * .5}px, ${dy * .55}px) scale(1.15) rotate(70deg)`, offset: .4 },
+      { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(.2) rotate(150deg)` }
+    ], { duration: 620 + Math.random()*280, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => { sp.dataset.free = '1'; };
+  };
+  const isInteractive = el => !!el?.closest('a,button,summary,[role="button"],.card,.case-summary,.textbtn,.filters button,.round,.icon-btn,.nav-toggle,.resume > button,.wave');
+  addEventListener('pointermove', e => {
+    if(e.pointerType && e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    root.classList.toggle('is-hot', isInteractive(e.target));
+    const now = performance.now();
+    if(now - lastSpark > 42){ lastSpark = now; sparkAt(x, y); }
+  }, {passive:true});
+  addEventListener('pointerdown', e => {
+    if(e.pointerType && e.pointerType !== 'mouse') return;
+    root.classList.add('is-down');
+    for(let i=0;i<4;i++) sparkAt(x + (Math.random()-.5)*10, y + (Math.random()-.5)*10);
+  });
+  addEventListener('pointerup', () => root.classList.remove('is-down'));
+  addEventListener('pointerleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
+  addEventListener('pointerenter', () => { dot.style.opacity = '1'; ring.style.opacity = '.85'; });
+  const tick = () => {
+    rx += (x - rx) * 0.18;
+    ry += (y - ry) * 0.18;
+    dot.style.transform = `translate(${x}px, ${y}px)`;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 const navOffset = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav')) || 64) + 8;
 let scrollAnim = 0;
 const scrollToEl = el => {
