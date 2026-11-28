@@ -433,47 +433,53 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
   .resume-menu{position:static;border:0;padding:0 0 0 8px;box-shadow:none;background:transparent;min-width:0;width:100%}
   .resume-menu a{min-height:44px}
 
-  .cover{min-height:100svh}
-  .cover-copy{min-height:100svh;align-items:flex-start;justify-content:flex-end;padding:calc(var(--nav) + 18px) max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));padding-bottom:max(32vh, 220px)}
-  .cover-copy h1{font-size:clamp(2.6rem,12vw,3.6rem);line-height:.94}
-  .cover-sub{font-size:clamp(1.15rem,5.2vw,1.55rem);max-width:100%;margin-top:.55em}
+  /* CDs decorative only on mobile — no drag, no scroll hijack */
+  .disc,.disc:active{touch-action:pan-y;cursor:default;pointer-events:none}
+  .disc-hint{display:none}
+
+  .cover{min-height:100svh;overflow:hidden}
+  .cover-copy{min-height:100svh;align-items:flex-start;justify-content:flex-start;padding:calc(var(--nav) + 20px) max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left))}
+  .cover-lead{width:100%;padding-bottom:34vh}
+  .cover-copy h1{font-size:clamp(2.5rem,11vw,3.4rem);line-height:.94}
+  .cover-sub{font-size:clamp(1.1rem,4.8vw,1.45rem);max-width:100%;margin-top:.55em}
   .cover-ctas{flex-direction:column;align-items:stretch;gap:10px;margin-top:22px;width:100%;max-width:22rem}
   .cover-ctas .btn{justify-content:center;min-height:48px;width:100%}
-  .cover-slot{top:auto;left:50%;bottom:-8vh;width:min(120vw,520px);transform:translateX(-50%);opacity:.88;
-    -webkit-mask-image:radial-gradient(ellipse 88% 78% at 50% 28%, #000 28%, rgba(0,0,0,.45) 58%, transparent 78%);
-    mask-image:radial-gradient(ellipse 88% 78% at 50% 28%, #000 28%, rgba(0,0,0,.45) 58%, transparent 78%);
+  .cover-slot{top:auto;left:50%;bottom:-18%;width:92vw;max-width:360px;transform:translateX(-50%);opacity:.75;pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 42%,transparent 88%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 42%,transparent 88%);
   }
-  .cover-veil{height:42vh}
+  .cover-veil{height:28vh}
 
   .about,.index,#work,.thanks-top{padding-left:max(18px, env(safe-area-inset-left));padding-right:max(18px, env(safe-area-inset-right))}
-  .about{padding-top:clamp(28px,5vh,48px);padding-bottom:32px}
-  .about-layout > .disc{width:min(300px,72vw)}
-  .hello{font-size:clamp(3.2rem,16vw,4.6rem)}
-  .polaroid{width:min(180px,56vw)}
-  .dashi{margin-left:24px;width:min(132px,40vw)}
-  .sheet{margin-top:12px;padding:14px;gap:14px 12px;border-radius:16px}
+  .about{padding-top:clamp(28px,5vh,48px);padding-bottom:32px;overflow:hidden}
+  .about-layout{gap:16px}
+  .about-layout > .disc{order:2;width:min(220px,58vw);margin:8px auto;pointer-events:none}
+  .who{order:1}
+  .sheet{order:3;margin-top:4px;padding:14px;gap:16px;border-radius:16px;grid-template-columns:1fr;box-shadow:none}
+  .hello{font-size:clamp(3rem,14vw,4.2rem)}
+  .polaroid,.polaroid:hover{width:min(170px,52vw);transform:none;margin-left:0}
+  .dashi,.dashi:hover{margin:16px 0 0;width:min(120px,38vw);transform:none}
 
-  .index{padding-bottom:48px}
-  .toc-stage{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:4px}
-  .toc-stage .disc{order:-1;width:min(240px,62vw);margin:4px auto 12px}
-  .disc-hint{display:none}
-  .toc-title{position:static;transform:none;width:auto;text-align:left;font-size:clamp(2.4rem,11vw,3.4rem)}
-  .orbit{position:static;display:flex;flex-direction:row;align-items:baseline;gap:10px;margin:0;padding:12px 0;transform:none;min-width:0;width:100%;text-align:left;border-bottom:1px solid var(--line);font-size:1.25rem;min-height:48px}
+  .index{padding-bottom:48px;overflow:hidden}
+  .toc-stage{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .toc-title{order:0;position:static;transform:none;width:auto;text-align:left;font-size:clamp(2.4rem,11vw,3.4rem);margin:0 0 8px}
+  .toc-stage .disc{order:1;width:min(200px,52vw);margin:8px auto 16px;pointer-events:none}
+  .orbit{order:2;position:static;display:flex;flex-direction:row;align-items:baseline;gap:10px;margin:0;padding:12px 0;transform:none !important;min-width:0;width:100%;text-align:left;border-bottom:1px solid var(--line);font-size:1.2rem;min-height:48px}
   .orbit span{margin:0;font-size:.62rem}
-  .o1:hover,.o2:hover,.o3:hover{transform:none}
+  .o1,.o2,.o3,.o1:hover,.o2:hover,.o3:hover{left:auto;right:auto;top:auto;bottom:auto;transform:none}
   .toc-list a{grid-template-columns:42px 1fr;gap:8px 12px;padding:14px 4px;min-height:56px}
   .toc-list a span:last-child{grid-column:2}
   .toc-list b{font-size:1.15rem}
 
-  #work{padding-top:36px;padding-bottom:28px}
+  #work{padding-top:36px;padding-bottom:28px;overflow:hidden}
   .work-head{align-items:flex-start}
   .work-head h2{font-size:clamp(2.2rem,10vw,3.2rem)}
   .toolbar{flex-direction:column;align-items:stretch;gap:14px}
-  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-  .filters button{padding:12px 10px;min-height:44px;justify-content:space-between}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;border-radius:16px;padding:8px}
+  .filters button{padding:12px 10px;min-height:44px;justify-content:space-between;border-radius:12px}
   .slider-ctl{justify-content:flex-end}
-  .track{margin:0 -18px;padding-left:18px;padding-right:18px;gap:14px}
-  .card{flex-basis:min(82vw,340px)}
+  .track{margin:0;padding:6px 0 20px;gap:14px;max-width:none;width:100%}
+  .card,.card:hover{flex-basis:min(78vw,300px);transform:none}
   .case-summary{grid-template-columns:40px minmax(0,1fr) auto;gap:8px 10px;padding:14px 2px;min-height:64px}
   .case-summary .deck{grid-column:1 / -1}
   .chips{grid-column:1 / -1}
@@ -482,19 +488,21 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
   .case-actions{gap:12px}
   .case-actions a,.case-actions .btn{min-height:44px}
 
-  .thanks{padding-bottom:env(safe-area-inset-bottom)}
+  .thanks{padding-bottom:env(safe-area-inset-bottom);overflow:hidden}
   .thanks-top{padding-top:clamp(36px,7vh,56px);padding-bottom:20px}
-  .contact-head{font-size:clamp(2rem,9vw,3rem);margin-bottom:22px}
+  .contact-head{font-size:clamp(1.85rem,8.5vw,2.8rem);margin-bottom:22px}
   .thanks-copy{grid-template-columns:1fr;gap:18px}
   .thanks-copy a{padding:4px 0;min-height:44px;display:inline-flex;align-items:center}
-  .thanks-stage h2{font-size:clamp(2.6rem,13vw,4rem)}
-  .thanks-seal{width:clamp(170px,48vw,220px)}
+  .thanks-stage{gap:16px}
+  .thanks-stage h2{font-size:clamp(2.4rem,12vw,3.6rem)}
+  .thanks-seal{width:clamp(150px,42vw,200px);pointer-events:none}
   .thanks-close{padding-bottom:max(36px, env(safe-area-inset-bottom))}
 }
 @media (max-width:420px){
   .filters{grid-template-columns:1fr}
-  .cover-slot{width:min(112vw,440px);bottom:-12vh;opacity:.8}
+  .cover-slot{width:86vw;max-width:320px;bottom:-22%;opacity:.7}
   .brand small{display:none}
+  .sheet{padding:12px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1305,6 +1313,9 @@ function bootDiscs(){
   }
   if(reduce) return;
 
+  // Drag only on desktop — mobile keeps CSS spin and normal scrolling
+  const canDragDisc = () => matchMedia('(min-width:701px)').matches;
+
   const TWO_PI = Math.PI * 2;
   const readAngle = el => {
     const t = getComputedStyle(el).transform;
@@ -1352,6 +1363,7 @@ function bootDiscs(){
     };
 
     root.addEventListener('pointerdown', e => {
+      if(!canDragDisc()) return;
       if(e.button !== undefined && e.button !== 0) return;
       cancelAnimationFrame(raf);
       grabbing = true;
@@ -1365,7 +1377,7 @@ function bootDiscs(){
       omega = 0;
     });
     root.addEventListener('pointermove', e => {
-      if(!grabbing) return;
+      if(!grabbing || !canDragDisc()) return;
       const a = angleOf(root, e.clientX, e.clientY);
       let d = a - lastAngle;
       while(d > Math.PI) d -= TWO_PI;
@@ -1383,6 +1395,7 @@ function bootDiscs(){
     const onUp = () => {
       if(!grabbing) return;
       grabbing = false;
+      if(!canDragDisc()){ root.classList.remove('is-grabbing'); return; }
       const max = TWO_PI * 3;
       if(omega > max) omega = max;
       if(omega < -max) omega = -max;
