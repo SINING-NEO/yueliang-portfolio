@@ -402,11 +402,22 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 }
 @media (max-width:700px){
   :root{--nav:58px;--gutter:18px}
-  .nav{padding:0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));height:var(--nav)}
+  html{scroll-behavior:smooth}
+  body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+  /* Pause heavy motion while the finger is scrolling */
+  html.is-scrolling .disc-body,
+  html.is-scrolling .disc-specular,
+  html.is-scrolling .charm .float,
+  html.is-scrolling .charm .orbit-ring,
+  html.is-scrolling .charm .glint,
+  html.is-scrolling .wave.is-idle .ch{animation-play-state:paused !important}
+
+  .nav{padding:0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));height:var(--nav);
+    backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}
   .brand b{font-size:1.2rem}
   .brand small{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .nav-toggle{display:grid}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--panel);border-bottom:1px solid var(--line);padding:8px max(18px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));max-height:min(70vh,520px);overflow:auto}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--panel);border-bottom:1px solid var(--line);padding:8px max(18px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));max-height:min(70vh,520px);overflow:auto;-webkit-overflow-scrolling:touch}
   .nav-links.open{display:flex}
   .nav-links a,.resume{display:block;padding:14px 0;width:100%;min-height:44px}
   .resume .btn{padding:4px 0;border:0;color:inherit;border-radius:0}
@@ -416,6 +427,11 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
   /* CDs decorative only on mobile — no drag, no scroll hijack */
   .disc,.disc:active{touch-action:pan-y;cursor:default;pointer-events:none}
   .disc-hint{display:none}
+  .disc-body,.disc-specular{animation-duration:calc(90s / var(--rpm))}
+  .wave.is-idle .ch{animation:none}
+  .case{opacity:0;transform:translateY(10px);transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
+  .case-panel{transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
+  .case-summary,.filters button,.btn,.card{transition:background .25s ease,color .25s ease,border-color .25s ease,opacity .25s ease}
 
   .cover{min-height:100svh;overflow:hidden}
   .cover-copy{min-height:100svh;align-items:flex-start;justify-content:flex-start;padding:calc(var(--nav) + 20px) max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left))}
@@ -447,8 +463,8 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
   .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;border-radius:16px;padding:8px}
   .filters button{padding:12px 10px;min-height:44px;justify-content:space-between;border-radius:12px}
   .slider-ctl{justify-content:flex-end}
-  .track{margin:0;padding:6px 0 20px;gap:14px;max-width:none;width:100%}
-  .card,.card:hover{flex-basis:min(78vw,300px);transform:none}
+  .track{margin:0;padding:6px 0 20px;gap:14px;max-width:none;width:100%;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;overscroll-behavior-x:contain;scroll-snap-type:x mandatory}
+  .card,.card:hover{flex-basis:min(78vw,300px);transform:none;scroll-snap-align:start;transition:opacity .25s ease}
   .case-summary{grid-template-columns:40px minmax(0,1fr) auto;gap:8px 10px;padding:14px 2px;min-height:64px}
   .case-summary .deck{grid-column:1 / -1}
   .chips{grid-column:1 / -1}
@@ -681,10 +697,40 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 <script>
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = () => matchMedia('(max-width:700px)').matches;
+const navOffset = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav')) || 64) + 8;
+let scrollAnim = 0;
 const scrollToEl = el => {
   if(!el) return;
-  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  if(reduce){ el.scrollIntoView({ block: 'start' }); return; }
+  // Mobile: custom eased scroll (iOS/Android native smooth is often jumpy)
+  if(isMobile()){
+    cancelAnimationFrame(scrollAnim);
+    const target = el.getBoundingClientRect().top + window.scrollY - navOffset();
+    const start = window.scrollY;
+    const dist = target - start;
+    if(Math.abs(dist) < 2) return;
+    const dur = Math.min(920, Math.max(420, Math.abs(dist) * 0.55));
+    const t0 = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, start + dist * ease(p));
+      if(p < 1) scrollAnim = requestAnimationFrame(step);
+    };
+    scrollAnim = requestAnimationFrame(step);
+    return;
+  }
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
+if(!reduce && matchMedia('(max-width:700px)').matches){
+  let scrollIdle;
+  addEventListener('scroll', () => {
+    document.documentElement.classList.add('is-scrolling');
+    clearTimeout(scrollIdle);
+    scrollIdle = setTimeout(() => document.documentElement.classList.remove('is-scrolling'), 140);
+  }, {passive:true});
+}
 const GH = 'https://github.com/yueliangg/';
 const CAT = {data:['01','data','Data analytics'], ai:['02','machine learning','Machine learning'], web:['03','web','Web']};
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -1040,8 +1086,8 @@ function updateCounter(){
   prevBtn.disabled = track.scrollLeft < 4;
   nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
 }
-prevBtn.addEventListener('click',()=>track.scrollBy({left:-step()}));
-nextBtn.addEventListener('click',()=>track.scrollBy({left:step()}));
+prevBtn.addEventListener('click',()=>track.scrollBy({left:-step(), behavior: reduce ? 'auto' : 'smooth'}));
+nextBtn.addEventListener('click',()=>track.scrollBy({left:step(), behavior: reduce ? 'auto' : 'smooth'}));
 track.addEventListener('scroll',()=>requestAnimationFrame(updateCounter),{passive:true});
 addEventListener('resize',updateCounter);
 
