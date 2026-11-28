@@ -197,9 +197,14 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 .moon.is-hot .spin{animation-play-state:paused}
 .moon svg{width:100%;height:100%;filter:drop-shadow(0 22px 40px rgba(124,92,255,.38));transition:filter .25s}
 .moon.is-hot svg{filter:drop-shadow(0 10px 28px rgba(255,143,191,.45)) drop-shadow(0 0 24px rgba(124,92,255,.5))}
+.moon.is-sun svg{filter:drop-shadow(0 18px 36px rgba(255,176,80,.48))}
+.moon.is-sun.is-hot svg{filter:drop-shadow(0 8px 26px rgba(255,200,100,.55)) drop-shadow(0 0 22px rgba(255,150,70,.45))}
 .moon .orbit-ring{position:absolute;inset:14% -4%;border:1.5px solid color-mix(in srgb, var(--violet) 34%, transparent);border-radius:50%;transform:rotate(-18deg);animation:moonRing 8s ease-in-out infinite;pointer-events:none}
 .moon.is-hot .orbit-ring{border-color:color-mix(in srgb, var(--violet) 70%, transparent);animation-duration:3.5s}
+.moon.is-sun .orbit-ring{border-color:color-mix(in srgb,#FFB347 42%, transparent)}
+.moon.is-sun.is-hot .orbit-ring{border-color:color-mix(in srgb,#FF9F43 72%, transparent)}
 .moon .glint{position:absolute;width:14px;height:14px;color:var(--violet);animation:glintPop 3.2s ease-in-out infinite;pointer-events:none}
+.moon.is-sun .glint{color:#FF9F43}
 .moon .glint:nth-child(2){left:4%;top:28%;animation-delay:.4s}
 .moon .glint:nth-child(3){right:2%;top:16%;animation-delay:1.1s;width:11px;height:11px}
 .moon .glint:nth-child(4){right:14%;bottom:12%;animation-delay:1.8s;width:12px;height:12px}
@@ -209,6 +214,8 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 @keyframes moonBob{0%,100%{transform:translateY(0) rotateY(-16deg) rotateZ(-4deg)}50%{transform:translateY(-12px) rotateY(16deg) rotateZ(4deg)}}
 @keyframes moonRing{50%{transform:rotate(-8deg) scale(1.05);opacity:.55}}
 @keyframes glintPop{0%,100%{transform:scale(.7) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+.moon.is-sun .sun-rays{transform-origin:100px 100px;animation:sunSpin 22s linear infinite;transform-box:fill-box;transform-origin:center}
 
 /* ---------- interactive wave words ---------- */
 .wave{display:inline-block;position:relative;white-space:nowrap;font-style:italic;font-weight:400;color:var(--violet);cursor:default;pointer-events:auto}
@@ -518,7 +525,7 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .case,.polaroid,.disc-body,.disc-specular,.moon .spin,.moon .orbit-ring,.moon .glint,.wave.is-idle .ch{animation:none;transition:none}
+  .case,.polaroid,.disc-body,.disc-specular,.moon .spin,.moon .orbit-ring,.moon .glint,.moon.is-sun .sun-rays,.wave.is-idle .ch{animation:none;transition:none}
   .case{opacity:1;transform:none}
   .disc-body{transform:rotate(-12deg)}
   .track{scroll-behavior:auto}
@@ -580,7 +587,7 @@ html[data-theme="dark"] .disc-grooves{opacity:.55}
       <span class="disc-hint">drag to spin</span>
     </div>
   </div>
-  <div class="cover-moon moon" data-moon aria-label="Interactive moon" role="img" tabindex="0"></div>
+  <div class="cover-moon moon" data-moon aria-label="Interactive sun" role="img" tabindex="0"></div>
   <div class="cover-copy">
     <div class="cover-lead">
       <p class="eyebrow">Applied AI &amp; Analytics · Singapore Polytechnic</p>
@@ -976,6 +983,27 @@ function moonSVG(){
   </g>
   </svg>`;
 }
+function sunSVG(){
+  const i = ++uid;
+  let rays = '';
+  for(let k = 0; k < 12; k++){
+    const a = (k * 30) * Math.PI / 180;
+    const x1 = 100 + Math.cos(a) * 58, y1 = 100 + Math.sin(a) * 58;
+    const x2 = 100 + Math.cos(a) * 86, y2 = 100 + Math.sin(a) * 86;
+    rays += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="url(#sr${i})" stroke-width="${k%2?3.2:4.4}" stroke-linecap="round"/>`;
+  }
+  return `<svg viewBox="0 0 200 200" aria-hidden="true">
+  <defs>
+    <linearGradient id="sr${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#FF9F43"/></linearGradient>
+    <radialGradient id="sb${i}" cx=".35" cy=".32" r=".65"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".55" stop-color="#FFD36A"/><stop offset="1" stop-color="#FF9F43"/></radialGradient>
+    <radialGradient id="sh${i}" cx=".3" cy=".28" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g class="sun-rays">${rays}</g>
+  <circle cx="100" cy="100" r="48" fill="url(#sb${i})"/>
+  <circle cx="100" cy="100" r="48" fill="url(#sh${i})"/>
+  <circle cx="100" cy="100" r="46.5" fill="none" stroke="#FFE29A" stroke-width="2" opacity=".7"/>
+  </svg>`;
+}
 const STAR_MARK = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>';
 function motif(kind){
   const bg = '<rect width="400" height="275" fill="url(#bgm)"/>';
@@ -1209,11 +1237,22 @@ document.addEventListener('click', e => {
 /* ---- Theme toggle ---- */
 const root = document.documentElement;
 const themeBtn = document.getElementById('themeBtn');
+const syncCelestial = () => {
+  const light = root.dataset.theme !== 'dark';
+  document.querySelectorAll('[data-moon]').forEach(el => {
+    const spin = el.querySelector('.spin');
+    if(!spin) return;
+    spin.innerHTML = light ? sunSVG() : moonSVG();
+    el.classList.toggle('is-sun', light);
+    el.setAttribute('aria-label', light ? 'Interactive sun' : 'Interactive moon');
+  });
+};
 const setTheme = mode => {
   root.dataset.theme = mode;
   root.style.colorScheme = mode;
   localStorage.setItem('yl-theme', mode);
   themeBtn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  syncCelestial();
 };
 setTheme(root.dataset.theme || 'light');
 themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
@@ -1274,21 +1313,26 @@ if(!reduce){
   } else caseEls.forEach(c => c.classList.add('in'));
 } else document.querySelectorAll('.case').forEach(c => c.classList.add('in'));
 
-/* ---- Interactive moon ---- */
+/* ---- Interactive moon / sun ---- */
 document.querySelectorAll('[data-moon]').forEach(el => {
   el.innerHTML = `<span class="orbit-ring"></span>
     <span class="glint">${STAR_MARK}</span><span class="glint">${STAR_MARK}</span><span class="glint">${STAR_MARK}</span>
-    <div class="spin">${moonSVG()}</div>`;
-  if(reduce) return;
+    <div class="spin"></div>`;
   const spin = el.querySelector('.spin');
+  const light = root.dataset.theme !== 'dark';
+  spin.innerHTML = light ? sunSVG() : moonSVG();
+  el.classList.toggle('is-sun', light);
+  el.setAttribute('aria-label', light ? 'Interactive sun' : 'Interactive moon');
+  if(reduce) return;
   const burst = (cx, cy) => {
+    const sun = el.classList.contains('is-sun');
     for(let i = 0; i < 6; i++){
       const sp = document.createElement('span');
       sp.className = 'burst';
       sp.innerHTML = STAR_MARK;
       sp.style.left = cx + 'px';
       sp.style.top = cy + 'px';
-      sp.style.color = i % 2 ? 'var(--violet)' : '#FF8FBF';
+      sp.style.color = sun ? (i % 2 ? '#FF9F43' : '#FFE29A') : (i % 2 ? 'var(--violet)' : '#FF8FBF');
       el.appendChild(sp);
       const dx = (Math.random() - .5) * 90, dy = (Math.random() - .5) * 90;
       sp.animate([
