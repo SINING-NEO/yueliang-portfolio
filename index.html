@@ -245,12 +245,56 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .bridge::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent, var(--paper) 78%)}
 
 /* ---------- About ---------- */
-.about{position:relative;padding:clamp(40px,6vh,80px) clamp(18px,4vw,48px) 40px;scroll-margin-top:var(--nav);background:linear-gradient(180deg,var(--paper),var(--ice))}
+.about{position:relative;padding:clamp(40px,6vh,80px) clamp(18px,4vw,48px) 48px;scroll-margin-top:var(--nav);background:linear-gradient(180deg,var(--paper),var(--ice));overflow:clip}
 .thanks,.catbreak,.case{scroll-margin-top:calc(var(--nav) + 8px)}
-.about > .eyebrow{max-width:1180px;margin:0 auto 10px;padding:0 2px}
-.about-layout{position:relative;max-width:1180px;margin:0 auto;min-height:1000px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"who disc sheet";align-items:start;gap:12px 18px}
-.about-layout > .disc{grid-area:disc;width:min(560px,100%);margin:48px auto 0;position:relative;z-index:1}
-.who{grid-area:who;position:relative;width:auto;max-width:340px;z-index:2;padding-top:12px}
+.about > .eyebrow{max-width:1180px;margin:0 auto 10px;padding:0 2px;position:relative;z-index:3}
+.about-layout{position:relative;max-width:1180px;margin:0 auto;min-height:min(920px,92vh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"who sheet";align-items:start;gap:18px 28px;padding:24px 0 40px}
+/* Giant turntable stage — covers the middle of About */
+.about-stage{
+  position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+  width:min(760px,78vw);aspect-ratio:1;z-index:1;pointer-events:none;
+  container-type:size;
+}
+.about-stage .disc{
+  width:100%;height:100%;margin:0;pointer-events:auto;z-index:1;
+  filter:drop-shadow(0 28px 50px rgba(30,10,60,.35));
+  transform-style:preserve-3d;transition:transform .2s ease-out;
+}
+.about-stage .disc-hint{bottom:auto;top:-1.4rem}
+.about-stage.is-hot .disc-body{animation-duration:calc(18s / var(--rpm))}
+.about-orbit{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+}
+.about-orbit .track{
+  position:absolute;left:50%;top:50%;
+  width:max-content;max-width:9.5rem;
+  transform:translate(-50%,-50%) rotate(var(--a)) translateY(-46cqi) rotate(calc(var(--a) * -1));
+  pointer-events:auto;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+  background:color-mix(in srgb, var(--panel) 88%, transparent);
+  color:var(--muted);cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .25s,color .25s,border-color .25s,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .25s;
+  box-shadow:0 8px 20px rgba(30,10,60,.12);
+}
+.about-orbit .track:hover,.about-orbit .track[aria-selected="true"]{
+  color:var(--paper);background:var(--ink);border-color:var(--ink);
+  box-shadow:0 10px 28px rgba(91,63,158,.28);
+}
+.about-orbit .track[aria-selected="true"]{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-46cqi) rotate(calc(var(--a) * -1)) scale(1.06)}
+.about-stage .disc-label{transition:transform .55s cubic-bezier(.22,1,.36,1), opacity .3s}
+.about-stage.is-cue .disc-label{transform:scale(.86) rotate(-12deg);opacity:.35}
+.about-stage.is-cue .disc-body{animation-duration:calc(8s / var(--rpm)) !important}
+.who{grid-area:who;position:relative;width:auto;max-width:360px;z-index:3;padding-top:8px;justify-self:start}
+.who [data-panel="story"]{
+  background:color-mix(in srgb, var(--readable) 82%, transparent);
+  padding:10px 12px 12px;border-radius:16px;border:1px solid var(--line);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.who [data-panel="story"] .bio{background:transparent;border:0;padding:0}
+.who [data-panel="story"] .bio.big{padding:4px 2px}
+.who [data-panel="story"] .bio + .bio{margin-top:10px}
 .polaroid{background:var(--panel);padding:9px 9px 34px;width:210px;border-radius:6px;box-shadow:var(--shadow);transform:rotate(-7deg);border:1px solid var(--line);transition:transform .35s ease, box-shadow .35s ease;position:relative}
 .polaroid:hover{transform:rotate(-2deg) translateY(-6px) scale(1.03);box-shadow:0 26px 54px rgba(74,74,232,.22)}
 .polaroid img{width:100%;height:250px;object-fit:cover;border-radius:3px}
@@ -263,12 +307,25 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .dashi{width:132px;margin:18px 0 0 70px;transform:rotate(6deg);padding-bottom:28px}
 .dashi:hover{transform:rotate(2deg) translateY(-4px)}
 .dashi figcaption{font-size:.78rem}
-.sheet{grid-area:sheet;position:relative;width:auto;max-width:360px;justify-self:end;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:18px;margin-top:72px;box-shadow:var(--shadow)}
+.sheet{grid-area:sheet;position:relative;width:auto;max-width:380px;justify-self:end;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:14px 14px;background:color-mix(in srgb, var(--panel) 92%, transparent);padding:16px;border:1px solid var(--line);border-radius:18px;margin-top:48px;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .sheet h3{margin:0 0 8px;font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
 .sheet p{margin:0 0 10px;font-size:.9rem;line-height:1.5;color:var(--muted)}
 .sheet b{font-weight:500;color:var(--ink)}
 .sheet a{text-decoration:none}
 .sheet a:hover{color:var(--indigo);text-decoration:underline;text-underline-offset:3px}
+.sheet > [data-panel],.who [data-panel]{
+  border-radius:14px;transition:opacity .35s ease, transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, background .35s, outline-color .35s;
+  outline:1px solid transparent;outline-offset:2px;
+}
+.about-layout.is-filtered .sheet > [data-panel],
+.about-layout.is-filtered .who [data-panel]{opacity:.38;transform:scale(.985)}
+.about-layout.is-filtered .sheet > [data-panel].is-on,
+.about-layout.is-filtered .who [data-panel].is-on{
+  opacity:1;transform:scale(1);background:var(--panel);
+  outline-color:color-mix(in srgb, var(--violet) 55%, transparent);
+  box-shadow:0 14px 34px rgba(74,74,232,.16);
+}
+.who .bio[data-panel]{transition:opacity .35s, transform .35s, box-shadow .35s, outline-color .35s}
 
 /* ---------- Work ---------- */
 #work{padding:clamp(60px,9vh,110px) clamp(18px,5vw,72px) 40px;background:var(--paper)}
@@ -382,13 +439,19 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 
 /* ---------- Responsive ---------- */
 @media (max-width:980px){
-  .about-layout{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:8px}
-  .about-layout > .disc{width:min(420px,78vw);margin:8px auto 10px;order:0}
+  .about-layout{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:0}
+  .about-stage{position:relative;left:auto;top:auto;transform:none;width:min(420px,78vw);margin:8px auto 4px;order:0}
+  .about-orbit .track{font-size:.58rem;padding:7px 10px;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-48cqi) rotate(calc(var(--a) * -1))}
+  .about-orbit .track[aria-selected="true"]{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-48cqi) rotate(calc(var(--a) * -1)) scale(1.05)}
   .who,.sheet{position:static;width:auto;max-width:none;justify-self:stretch}
   .who{order:1;padding-top:8px}
-  .sheet{order:2;margin-top:16px;justify-self:stretch}
+  .sheet{order:2;margin-top:8px;justify-self:stretch}
   .who .bio{background:transparent;padding:0;border:0}
   .who .bio.big{padding:0}
+  .about-layout.is-filtered .sheet > [data-panel],
+  .about-layout.is-filtered .who [data-panel]{opacity:1;transform:none}
+  .about-layout.is-filtered .sheet > [data-panel].is-on,
+  .about-layout.is-filtered .who [data-panel].is-on{outline-color:color-mix(in srgb, var(--violet) 45%, transparent)}
   .thanks-copy{grid-template-columns:1fr 1fr}
   .thanks-seal{width:clamp(210px,40vw,280px)}
 }
@@ -444,9 +507,10 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
   .about,#work,.thanks-top{padding-left:max(18px, env(safe-area-inset-left));padding-right:max(18px, env(safe-area-inset-right))}
   .about{padding-top:clamp(28px,5vh,48px);padding-bottom:32px;overflow:hidden}
   .about-layout{gap:16px}
-  .about-layout > .disc{order:2;width:min(220px,58vw);margin:8px auto;pointer-events:none}
+  .about-stage{order:2;width:min(260px,68vw);pointer-events:none;margin:4px auto}
+  .about-orbit{display:none}
   .who{order:1}
-  .sheet{order:3;margin-top:4px;padding:14px;gap:16px;border-radius:16px;grid-template-columns:1fr;box-shadow:none}
+  .sheet{order:3;margin-top:4px;padding:14px;gap:16px;border-radius:16px;grid-template-columns:1fr;box-shadow:none;backdrop-filter:none}
   .hello{font-size:clamp(3rem,14vw,4.2rem)}
   .polaroid,.polaroid:hover{width:min(170px,52vw);transform:none;margin-left:0}
   .dashi,.dashi:hover{margin:16px 0 0;width:min(120px,38vw);transform:none}
@@ -561,51 +625,64 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 
 <section class="about" id="about" aria-labelledby="hello">
   <p class="eyebrow">02 / About</p>
-  <div class="about-layout">
-    <div class="disc" data-disc="about" style="--rpm:28" aria-hidden="true">
-      <div class="disc-shadow"></div>
-      <div class="disc-body">
-        <canvas class="disc-grooves" width="800" height="800"></canvas>
-        <div class="disc-edge"></div>
-        <div class="disc-label"><b>ABOUT</b><small>side A</small></div>
-        <div class="disc-hole"></div>
-        <div class="disc-specular"></div>
+  <div class="about-layout" id="aboutLayout">
+    <div class="about-stage" id="aboutStage">
+      <div class="disc" data-disc="about" style="--rpm:22">
+        <div class="disc-shadow"></div>
+        <div class="disc-body">
+          <canvas class="disc-grooves" width="800" height="800"></canvas>
+          <div class="disc-edge"></div>
+          <div class="disc-label" id="aboutLabel"><b>ABOUT</b><small>side A</small></div>
+          <div class="disc-hole"></div>
+          <div class="disc-specular"></div>
+        </div>
+        <span class="disc-hint">drag · or pick a track</span>
+      </div>
+      <div class="about-orbit" role="tablist" aria-label="About tracks">
+        <button class="track" type="button" role="tab" style="--a:-28deg" data-track="story" aria-selected="true">01 Story</button>
+        <button class="track" type="button" role="tab" style="--a:28deg" data-track="experience" aria-selected="false">02 Experience</button>
+        <button class="track" type="button" role="tab" style="--a:78deg" data-track="education" aria-selected="false">03 Education</button>
+        <button class="track" type="button" role="tab" style="--a:140deg" data-track="skills" aria-selected="false">04 Skills</button>
+        <button class="track" type="button" role="tab" style="--a:200deg" data-track="contact" aria-selected="false">05 Contact</button>
+        <button class="track" type="button" role="tab" style="--a:255deg" data-track="dashi" aria-selected="false">06 Dashi</button>
       </div>
     </div>
     <div class="who">
-      <figure class="polaroid">
+      <figure class="polaroid" data-panel="story">
         <img src="assets/me.jpg" alt="Yue Liang on a rooftop with the Singapore skyline at night" width="720" height="900">
         <figcaption>Yue Liang</figcaption>
       </figure>
-      <p class="script hello" id="hello">Hello</p>
-      <p class="bio big">As a kid, I asked a lot of “why” questions. Why this much? What does this mean? I still do, just with data now.</p>
-      <p class="bio">I’m Yue Liang, Thawdar Lin Wai, a Year 2 Applied AI &amp; Analytics student at Singapore Polytechnic. I like the messy datasets, and finding answers that aren’t written down anywhere — a bit like reading the micro-expressions of numbers. The answer is usually a number nobody thought to ask about.</p>
-      <p class="bio">Outside of that: makeup, Dashi the cat, and the discipline I kept from competitive swimming. I’m looking for a data or AI internship where the work actually gets used.</p>
-      <figure class="polaroid dashi">
+      <div data-panel="story">
+        <p class="script hello" id="hello">Hello</p>
+        <p class="bio big">As a kid, I asked a lot of “why” questions. Why this much? What does this mean? I still do, just with data now.</p>
+        <p class="bio">I’m Yue Liang, Thawdar Lin Wai, a Year 2 Applied AI &amp; Analytics student at Singapore Polytechnic. I like the messy datasets, and finding answers that aren’t written down anywhere — a bit like reading the micro-expressions of numbers. The answer is usually a number nobody thought to ask about.</p>
+        <p class="bio">Outside of that: makeup, Dashi the cat, and the discipline I kept from competitive swimming. I’m looking for a data or AI internship where the work actually gets used.</p>
+      </div>
+      <figure class="polaroid dashi" data-panel="dashi">
         <img src="assets/dashi.jpg" alt="Dashi, a grey and white tabby cat, looking up" width="700" height="875">
         <figcaption>Dashi, head of curiosity</figcaption>
       </figure>
     </div>
     <div class="sheet">
-      <div>
+      <div data-panel="experience">
         <h3>Experience</h3>
         <p><b>Tech head</b><br>TrustGuard AI · OCBC Ignite 2026<br>Shortlisted. Checks chatbot answers against bank policy.</p>
         <p><b>Tech head</b><br>APEX.AI · ESG Horizon<br>Semi-finalist. Hiring data and green patents, read for greenwashing.</p>
         <p>Volunteer tutor, SP Welfare Services Club, Apr–Sep 2026. Poly 50 runner. Public speaking workshop.</p>
       </div>
-      <div>
+      <div data-panel="education">
         <h3>Education</h3>
         <p><b>3.87</b> cGPA / 4.00</p>
         <p><b>Singapore Polytechnic</b><br>Diploma in Applied AI &amp; Analytics<br>Apr 2025 — Apr 2028</p>
         <p><b>Distinctions</b><br>Back End Development<br>Fundamentals of Computing</p>
       </div>
-      <div>
+      <div data-panel="contact">
         <h3>Language</h3>
         <p>English<br>Mandarin, conversational</p>
         <h3>Contact</h3>
         <p><a href="mailto:yyueliang55@gmail.com">yyueliang55@gmail.com</a><br><a href="tel:+6586614514">+65 8661 4514</a></p>
       </div>
-      <div>
+      <div data-panel="skills">
         <h3>Software</h3>
         <p>Python, Java, SQL<br>Pandas, NumPy, scikit-learn<br>TensorFlow, Keras<br>Power BI, DAX, Tableau<br>MySQL, MongoDB<br>Node.js, Express</p>
       </div>
@@ -1372,6 +1449,76 @@ function angleOf(el, x, y){
   const r = el.getBoundingClientRect();
   return Math.atan2(y - (r.top + r.height / 2), x - (r.left + r.width / 2));
 }
+
+/* ---- About turntable: orbit tracks cue content ---- */
+(() => {
+  const layout = document.getElementById('aboutLayout');
+  const stage = document.getElementById('aboutStage');
+  const label = document.getElementById('aboutLabel');
+  if(!layout || !stage || !label) return;
+  const tracks = {
+    story:      { title:'STORY', side:'side A' },
+    experience: { title:'XP', side:'side B' },
+    education:  { title:'EDU', side:'side B' },
+    skills:     { title:'STACK', side:'side B' },
+    contact:    { title:'PING', side:'side A' },
+    dashi:      { title:'DASHI', side:'bonus' }
+  };
+  let active = 'story';
+  let cueTimer = 0;
+  const setTrack = (id, {toggle=true} = {}) => {
+    if(toggle && active === id){
+      active = '';
+      layout.classList.remove('is-filtered');
+      layout.querySelectorAll('[data-panel]').forEach(p => p.classList.remove('is-on'));
+      stage.querySelectorAll('.track').forEach(t => t.setAttribute('aria-selected','false'));
+      label.innerHTML = '<b>ABOUT</b><small>side A</small>';
+      return;
+    }
+    active = id;
+    const meta = tracks[id] || { title:'ABOUT', side:'side A' };
+    layout.classList.add('is-filtered');
+    layout.querySelectorAll('[data-panel]').forEach(p => {
+      p.classList.toggle('is-on', p.getAttribute('data-panel') === id);
+    });
+    stage.querySelectorAll('.track').forEach(t => {
+      t.setAttribute('aria-selected', t.dataset.track === id ? 'true' : 'false');
+    });
+    stage.classList.add('is-cue');
+    label.style.opacity = '0';
+    label.style.transform = 'scale(.8) rotate(-18deg)';
+    clearTimeout(cueTimer);
+    cueTimer = setTimeout(() => {
+      label.innerHTML = `<b>${meta.title}</b><small>${meta.side}</small>`;
+      label.style.opacity = '';
+      label.style.transform = '';
+      stage.classList.remove('is-cue');
+    }, 220);
+    const on = layout.querySelector(`[data-panel="${id}"].is-on`);
+    if(on && matchMedia('(max-width:980px)').matches){
+      on.scrollIntoView({ block:'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    }
+  };
+  stage.querySelectorAll('.track').forEach(btn => {
+    btn.addEventListener('click', () => setTrack(btn.dataset.track));
+  });
+  /* gentle 3D tilt on the stage (desktop) */
+  if(finePointer && !reduce){
+    const disc = stage.querySelector('.disc');
+    stage.addEventListener('pointerenter', () => stage.classList.add('is-hot'));
+    stage.addEventListener('pointerleave', () => {
+      stage.classList.remove('is-hot');
+      if(disc) disc.style.transform = '';
+    });
+    stage.addEventListener('pointermove', e => {
+      if(e.pointerType && e.pointerType !== 'mouse') return;
+      const r = stage.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - .5;
+      const py = (e.clientY - r.top) / r.height - .5;
+      if(disc) disc.style.transform = `rotateX(${(-py*10).toFixed(2)}deg) rotateY(${(px*14).toFixed(2)}deg)`;
+    });
+  }
+})();
 
 function bootDiscs(){
   const discs = [...document.querySelectorAll('.disc')];
