@@ -199,16 +199,55 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .spark svg{width:100%;height:100%}
 
 /* ---------- Desktop cursor FX ---------- */
-.cursor-root{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
-.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;translate:-50% -50%;will-change:transform,width,height,opacity}
-.cursor-dot{width:8px;height:8px;background:var(--violet);box-shadow:0 0 16px color-mix(in srgb, var(--violet) 55%, transparent);z-index:2;transition:width .2s,height .2s,background .2s,opacity .2s}
-.cursor-ring{width:36px;height:36px;border:1.5px solid color-mix(in srgb, var(--violet) 55%, transparent);z-index:1;opacity:.85;transition:width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),border-color .2s,opacity .2s,background .2s}
-.cursor-root.is-hot .cursor-dot{width:6px;height:6px;background:var(--indigo)}
-.cursor-root.is-hot .cursor-ring{width:52px;height:52px;border-color:var(--indigo);background:color-mix(in srgb, var(--violet) 10%, transparent)}
-.cursor-root.is-down .cursor-dot{width:14px;height:14px}
-.cursor-root.is-down .cursor-ring{width:28px;height:28px;opacity:.5}
-.cursor-spark{position:fixed;top:0;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;pointer-events:none;color:var(--violet);opacity:0;z-index:1;will-change:transform,opacity}
-.cursor-spark svg{width:100%;height:100%;display:block}
+.cursor-root{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden;opacity:0;transition:opacity .18s ease}
+.cursor-root.is-on{opacity:1}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;translate:-50% -50%;will-change:transform,width,height,opacity}
+.cursor-dot{
+  width:7px;height:7px;border-radius:50%;z-index:2;
+  background:#f6f2ff;
+  box-shadow:0 0 0 1px rgba(12,8,20,.72), 0 1px 2px rgba(0,0,0,.42);
+  transition:width .16s ease,height .16s ease,border-radius .16s ease,opacity .16s ease,background .16s ease;
+}
+.cursor-ring{
+  width:34px;height:34px;border-radius:50%;z-index:1;
+  border:1px solid rgba(239,234,250,.46);
+  background:rgba(239,234,250,.04);
+  box-shadow:0 10px 22px rgba(0,0,0,.22);
+  opacity:.92;
+  transition:opacity .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.cursor-root.is-text .cursor-dot{width:2px;height:18px;border-radius:1px;background:#f6f2ff}
+.cursor-root.is-text .cursor-ring{opacity:0}
+.cursor-root.is-frame .cursor-ring{
+  border-color:rgba(239,234,250,.62);
+  background:rgba(239,234,250,.07);
+  box-shadow:0 8px 18px rgba(0,0,0,.18);
+}
+.cursor-root.is-disc .cursor-ring{
+  border-color:rgba(201,187,255,.78);
+  background:rgba(169,143,255,.08);
+}
+.cursor-root.is-light .cursor-dot{
+  background:#1a1328;
+  box-shadow:0 0 0 1px rgba(255,255,255,.78), 0 1px 2px rgba(0,0,0,.28);
+}
+.cursor-root.is-down .cursor-dot{width:5px;height:5px}
+.cursor-root.is-text.is-down .cursor-dot{width:2px;height:14px}
+.cursor-root.is-grab .cursor-ring{border-color:rgba(239,234,250,.88);background:rgba(239,234,250,.1)}
+.cursor-ghost,.cursor-ripple{
+  position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;
+  translate:-50% -50%;will-change:transform,opacity,width,height;
+}
+.cursor-ghost{
+  border:1px solid rgba(239,234,250,.5);
+  background:rgba(239,234,250,.04);
+  opacity:0;
+}
+.cursor-ripple{
+  width:10px;height:10px;border:1px solid rgba(239,234,250,.7);
+  opacity:0;z-index:0;
+}
+.cursor-root.is-text .cursor-ghost,.cursor-root.is-text .cursor-ripple{opacity:0 !important}
 @media (pointer:fine) and (hover:hover){
   body.has-cursor,body.has-cursor *{cursor:none !important}
   body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:text !important}
@@ -856,6 +895,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 </head>
 <body>
 <div class="cursor-root" id="cursorRoot" aria-hidden="true">
+  <div class="cursor-ripple" id="cursorRipple"></div>
   <div class="cursor-ring" id="cursorRing"></div>
   <div class="cursor-dot" id="cursorDot"></div>
 </div>
@@ -1149,59 +1189,138 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = () => matchMedia('(max-width:700px)').matches;
 const finePointer = matchMedia('(pointer: fine) and (hover: hover)').matches;
 
-/* ---- Soft violet cursor + sparkle trail (desktop only) ---- */
+/* ---- Weighted cursor: spring follow, contact press, magnetic controls ---- */
 if(finePointer && !reduce && !isMobile()){
   const root = document.getElementById('cursorRoot');
   const dot = document.getElementById('cursorDot');
   const ring = document.getElementById('cursorRing');
-  const STAR_C = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>';
+  const ripple = document.getElementById('cursorRipple');
   document.body.classList.add('has-cursor');
-  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, lastSpark = 0;
-  const pool = [];
-  const sparkAt = (sx, sy) => {
-    let sp = pool.find(n => n.dataset.free === '1');
-    if(!sp){
-      sp = document.createElement('span');
-      sp.className = 'cursor-spark';
-      sp.innerHTML = STAR_C;
-      root.appendChild(sp);
-      pool.push(sp);
-    }
-    sp.dataset.free = '0';
-    const size = 7 + Math.random() * 7;
-    sp.style.width = sp.style.height = size + 'px';
-    sp.style.marginLeft = sp.style.marginTop = (-size / 2) + 'px';
-    sp.style.color = Math.random() > .45 ? 'var(--violet)' : '#FF8FBF';
-    sp.style.left = sx + 'px';
-    sp.style.top = sy + 'px';
-    const dx = (Math.random() - .5) * 28, dy = -14 - Math.random() * 22;
-    sp.animate([
-      { opacity: 0, transform: 'scale(.4) rotate(0deg)' },
-      { opacity: .9, transform: `translate(${dx * .5}px, ${dy * .55}px) scale(1.15) rotate(70deg)`, offset: .4 },
-      { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(.2) rotate(150deg)` }
-    ], { duration: 620 + Math.random()*280, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => { sp.dataset.free = '1'; };
+  let x = innerWidth / 2, y = innerHeight / 2;
+  let rx = x, ry = y, rw = 34, rh = 34, radius = 999, angle = 0;
+  let px = x, py = y, speed = 0, down = false, seen = false, last = performance.now();
+  let hoverEl = null, mode = 'free';
+  const ghosts = Array.from({length:5}, (_, i) => {
+    const el = document.createElement('i');
+    el.className = 'cursor-ghost';
+    root.insertBefore(el, ring);
+    return {el, x, y, s: 30 - i * 2};
+  });
+  const pulse = () => {
+    ripple.style.transform = `translate(${x}px, ${y}px)`;
+    ripple.animate([
+      { opacity: .55, transform: `translate(${x}px, ${y}px) scale(.4)` },
+      { opacity: 0, transform: `translate(${x}px, ${y}px) scale(4.6)` }
+    ], { duration: 420, easing: 'cubic-bezier(.16,.8,.24,1)' });
   };
-  const isInteractive = el => !!el?.closest('a,button,summary,[role="button"],.work-chip,.work-slot,.deck-btn,.textbtn,.filters button,.cd-pick,.icon-btn,.nav-toggle,.resume > button,.wave,.moon,img[data-zoom]');
+  const discSel = '.work-chip,.work-slot,.disc,.moon,.wave,img[data-zoom]';
+  const frameSel = 'a,button,summary,[role="button"],.deck-btn,.textbtn,.filters button,.cd-pick,.icon-btn,.nav-toggle';
+  const textSel = 'p,h1,h2,h3,li,figcaption,small,.bio,.lede,.cover-sub';
+  const follow = (cur, target, dt, rate) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
+  const readMode = el => {
+    if(!el || el === document.body || el === document.documentElement) return {mode:'free', el:null};
+    const disc = el.closest(discSel);
+    if(disc) return {mode:'disc', el:disc};
+    const frame = el.closest(frameSel);
+    if(frame && !frame.disabled){
+      const r = frame.getBoundingClientRect();
+      if(r.width <= 280 && r.height <= 92) return {mode:'frame', el:frame};
+      return {mode:'disc', el:frame};
+    }
+    if(el.closest(textSel) && !el.closest('a,button')) return {mode:'text', el:null};
+    return {mode:'free', el:null};
+  };
+  const setMode = next => {
+    mode = next.mode;
+    hoverEl = next.el;
+    root.classList.toggle('is-text', mode === 'text');
+    root.classList.toggle('is-frame', mode === 'frame');
+    root.classList.toggle('is-disc', mode === 'disc');
+    root.classList.toggle('is-grab', down && mode === 'disc');
+    const light = !!hoverEl && hoverEl.matches('.solid,.icon-btn,.nav-toggle,[aria-selected="true"]');
+    root.classList.toggle('is-light', light);
+  };
   addEventListener('pointermove', e => {
     if(e.pointerType && e.pointerType !== 'mouse') return;
     x = e.clientX; y = e.clientY;
-    root.classList.toggle('is-hot', isInteractive(e.target));
-    const now = performance.now();
-    if(now - lastSpark > 42){ lastSpark = now; sparkAt(x, y); }
+    if(!seen){
+      seen = true; rx = x; ry = y;
+      ghosts.forEach(g => { g.x = x; g.y = y; });
+      root.classList.add('is-on');
+    }
+    setMode(readMode(e.target));
   }, {passive:true});
   addEventListener('pointerdown', e => {
     if(e.pointerType && e.pointerType !== 'mouse') return;
+    down = true;
     root.classList.add('is-down');
-    for(let i=0;i<4;i++) sparkAt(x + (Math.random()-.5)*10, y + (Math.random()-.5)*10);
+    root.classList.toggle('is-grab', mode === 'disc');
+    if(mode !== 'text') pulse();
   });
-  addEventListener('pointerup', () => root.classList.remove('is-down'));
-  addEventListener('pointerleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
-  addEventListener('pointerenter', () => { dot.style.opacity = '1'; ring.style.opacity = '.85'; });
-  const tick = () => {
-    rx += (x - rx) * 0.18;
-    ry += (y - ry) * 0.18;
+  addEventListener('pointerup', () => {
+    down = false;
+    root.classList.remove('is-down', 'is-grab');
+  });
+  addEventListener('pointerleave', () => root.classList.remove('is-on'));
+  addEventListener('pointerenter', () => { if(seen) root.classList.add('is-on'); });
+  const tick = now => {
+    const dt = Math.min(0.032, Math.max(0.008, (now - last) / 1000));
+    last = now;
+    const dx = x - px, dy = y - py;
+    px = x; py = y;
+    speed = follow(speed, Math.hypot(dx, dy) / dt, dt, 14);
+
+    let tx = x, ty = y, tw = 34, th = 34, tr = 999, ta = 0;
+    if(mode === 'frame' && hoverEl && hoverEl.isConnected){
+      const box = hoverEl.getBoundingClientRect();
+      const pad = down ? 3 : 7;
+      tx = box.left + box.width / 2;
+      ty = box.top + box.height / 2;
+      tw = box.width + pad * 2;
+      th = box.height + pad * 2;
+      const raw = getComputedStyle(hoverEl).borderRadius;
+      tr = raw.includes('%') ? Math.min(tw, th) / 2 : Math.min(parseFloat(raw) || 12, Math.min(tw, th) / 2) + pad;
+    }else if(mode === 'disc'){
+      tw = th = down ? 40 : 56;
+    }else if(mode === 'text'){
+      tw = th = 18;
+    }else{
+      const stretch = Math.min(22, speed * 0.024);
+      const breath = speed < 24 ? Math.sin(now / 640) * 1.6 : 0;
+      tw = 34 + stretch + breath;
+      th = Math.max(20, 34 - stretch * 0.48 + breath);
+      if(speed > 36) ta = Math.atan2(dy || 0.001, dx || 0.001);
+      if(down){ tw *= 0.78; th *= 0.78; }
+    }
+
+    const rate = mode === 'frame' ? 18 : 28;
+    rx = follow(rx, tx, dt, rate);
+    ry = follow(ry, ty, dt, rate);
+    rw = follow(rw, tw, dt, 14);
+    rh = follow(rh, th, dt, 14);
+    radius = follow(radius, tr, dt, 12);
+    let da = ta - angle;
+    while(da > Math.PI) da -= Math.PI * 2;
+    while(da < -Math.PI) da += Math.PI * 2;
+    angle += da * (1 - Math.exp(-10 * dt));
+
     dot.style.transform = `translate(${x}px, ${y}px)`;
-    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    ring.style.width = rw + 'px';
+    ring.style.height = rh + 'px';
+    ring.style.borderRadius = radius + 'px';
+    ring.style.transform = `translate(${rx}px, ${ry}px) rotate(${mode === 'free' ? angle : 0}rad)`;
+    let gx = rx, gy = ry, gs = Math.max(rw, rh);
+    const wake = mode === 'text' ? 0 : Math.min(1, Math.max(0, (speed - 18) / 280));
+    ghosts.forEach((g, i) => {
+      g.x = follow(g.x, gx, dt, 24 - i * 2);
+      g.y = follow(g.y, gy, dt, 24 - i * 2);
+      g.s = follow(g.s, gs * (0.86 - i * 0.07), dt, 14);
+      g.el.style.width = g.s + 'px';
+      g.el.style.height = g.s + 'px';
+      g.el.style.opacity = String(wake * (0.46 - i * 0.07));
+      g.el.style.transform = `translate(${g.x}px, ${g.y}px)`;
+      gx = g.x; gy = g.y; gs = g.s;
+    });
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
