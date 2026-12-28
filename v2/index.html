@@ -852,7 +852,7 @@ main,.bridge,.thanks{position:relative;z-index:1}
 .chat-log{display:flex;flex-direction:column;gap:8px;padding:16px;min-height:108px;max-height:240px;overflow:auto}
 .chat-bubble{max-width:86%;margin:0;padding:10px 13px;border-radius:16px;font-size:.96rem;line-height:1.5;color:var(--ink)}
 .chat-bubble.theirs{align-self:flex-start;background:#2c2444;border-bottom-left-radius:6px}
-.chat-bubble.mine{align-self:flex-end;background:color-mix(in srgb, var(--violet) 28%, var(--soft));color:var(--ink);border-bottom-right-radius:6px}
+.chat-bubble.sent{align-self:flex-end;background:#2c2444}
 .chat-note{margin:0;padding:0 16px 4px;font-size:.82rem;line-height:1.45;color:var(--muted)}
 .chat-form{display:grid;gap:10px;padding:12px 16px 16px}
 .chat-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -2699,7 +2699,7 @@ const chatPayload = () => {
 };
 const showChatNote = (text) => {
   const bubble = document.createElement('p');
-  bubble.className = 'chat-bubble mine';
+  bubble.className = 'chat-bubble sent';
   bubble.textContent = text;
   chatLog.appendChild(bubble);
   const note = document.createElement('p');
