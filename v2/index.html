@@ -98,6 +98,17 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .icon-btn:hover,.nav-toggle:hover{background:var(--ink);color:var(--paper)}
 .icon-btn svg,.nav-toggle svg{width:18px;height:18px}
 .nav-toggle{display:none}
+.lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb, var(--panel) 70%, transparent);flex:none}
+.lang-switch button{appearance:none;border:0;background:transparent;color:var(--muted);border-radius:999px;min-width:38px;height:32px;padding:0 10px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;line-height:1;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.lang-switch button[data-lang="zh"]{font-family:"PingFang SC","Microsoft YaHei",var(--body);font-size:.78rem;letter-spacing:.04em}
+.lang-switch button:hover{color:var(--ink)}
+.lang-switch button[aria-pressed="true"]{background:var(--hover-fill);color:var(--hover-ink)}
+html[lang="zh-Hans"]{
+  --display:"Instrument Serif", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --body:"Outfit", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono:"JetBrains Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace;
+  --script:"Ma Shan Zheng", "STXingkai", "KaiTi", "Noto Serif SC", cursive;
+}
 .resume{position:relative}
 .resume-menu{position:absolute;right:0;top:calc(100% + 10px);background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:236px;padding:8px;z-index:5;box-shadow:var(--shadow);opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:opacity .2s ease,transform .24s cubic-bezier(.22,1,.36,1)}
 .resume-menu.open{opacity:1;transform:none;pointer-events:auto}
@@ -167,7 +178,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .disc.is-live .disc-hint{opacity:.7}
 .cover .disc-hint{bottom:auto;top:-1.6rem}
 [data-disc="cover"] .disc-body{
-  background:url('../assets/welcome-vinyl.png') center / 100% 100% no-repeat;
+  background:url('../assets/welcome-vinyl-hd.webp') center / 100% 100% no-repeat;
   box-shadow:0 22px 50px rgba(0,0,0,.46);
 }
 [data-disc="cover"] .disc-grooves,
@@ -322,23 +333,23 @@ main,.bridge,.thanks{position:relative;z-index:1}
 .about::after,#work::after{content:"";position:absolute;left:var(--page);right:var(--page);bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);pointer-events:none}
 .thanks,.work-detail{scroll-margin-top:calc(var(--nav) + 8px)}
 .about > .eyebrow{display:flex;max-width:none;margin:0 0 14px;padding:0;position:relative;z-index:3}
-.about-layout{position:relative;max-width:none;margin:0;min-height:0;display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.18fr);grid-template-areas:"who deck";align-items:start;gap:32px clamp(28px,4vw,56px);padding:8px 0 16px}
-.who{grid-area:who;position:relative;width:auto;max-width:420px;z-index:3;padding-top:0;justify-self:start}
-.polaroid{background:var(--panel);padding:10px 10px 12px;width:214px;margin:0 0 0 10px;border-radius:8px;box-shadow:0 22px 48px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1);transform:rotate(-3deg);transform-origin:center center;border:1px solid var(--line);transition:transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease;position:relative}
-.polaroid:hover{transform:rotate(-1deg) translateY(-6px) scale(1.03);box-shadow:0 28px 56px rgba(48,26,110,.36), inset 0 1px 0 rgba(255,255,255,.16)}
-.polaroid img{width:100%;height:252px;object-fit:cover;border-radius:4px}
-.dashi img{height:150px}
-.polaroid figcaption{margin-top:9px;text-align:center;font-family:var(--display);font-style:italic;font-size:.94rem;line-height:1.2;color:var(--muted)}
-.hello{font-size:clamp(4.4rem,8vw,7.4rem);margin:.18em 0 .06em;position:relative;z-index:2;color:var(--indigo);line-height:.84}
-.who .bio{margin:0;max-width:34ch;font-size:1rem;line-height:1.7;color:color-mix(in srgb, var(--ink) 84%, transparent)}
-.who .bio.big{font-family:var(--display);font-size:clamp(1.38rem,2.1vw,1.72rem);line-height:1.32;color:var(--ink);max-width:24ch;margin-bottom:14px}
+.about-layout{position:relative;max-width:none;margin:0;min-height:0;display:grid;grid-template-columns:minmax(300px,500px) minmax(0,1fr);grid-template-areas:"who deck";align-items:start;justify-content:space-between;gap:28px 36px;padding:8px 0 16px}
+.who{grid-area:who;position:relative;width:100%;max-width:500px;z-index:3;padding-top:0;justify-self:start}
+.polaroid{background:var(--panel);padding:12px 12px 14px;width:min(328px,100%);margin:0;border-radius:10px;box-shadow:0 22px 48px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1);transform:rotate(-2.4deg);transform-origin:top left;border:1px solid var(--line);transition:transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease;position:relative}
+.polaroid:hover{transform:rotate(-1deg) translateY(-6px) scale(1.02);box-shadow:0 28px 56px rgba(48,26,110,.36), inset 0 1px 0 rgba(255,255,255,.16)}
+.polaroid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;border-radius:5px;display:block}
+.dashi img{height:auto}
+.polaroid figcaption{margin-top:10px;text-align:center;font-family:var(--display);font-style:italic;font-size:.98rem;line-height:1.2;color:var(--muted)}
+.hello{font-size:clamp(4.6rem,7.4vw,6.8rem);margin:.22em 0 .08em;position:relative;z-index:2;color:var(--indigo);line-height:.84}
+.who .bio{margin:0;max-width:none;font-size:1.02rem;line-height:1.7;color:color-mix(in srgb, var(--ink) 84%, transparent)}
+.who .bio.big{font-family:var(--display);font-size:clamp(1.42rem,2vw,1.78rem);line-height:1.32;color:var(--ink);max-width:none;margin-bottom:14px}
 .who .bio + .bio{margin-top:12px}
-.dashi{width:142px;margin:24px 0 0 72px;transform:rotate(5deg);transform-origin:left bottom;padding-bottom:11px}
+.dashi{width:168px;margin:28px 0 0;transform:rotate(4deg);transform-origin:left bottom;padding-bottom:11px}
 .dashi:hover{transform:rotate(1.5deg) translateY(-4px)}
 .dashi figcaption{font-size:.8rem}
 
 /* About CD deck — choose a disc, it plays while its list shows */
-.about-deck{grid-area:deck;position:sticky;top:calc(var(--nav) + 24px);z-index:2;display:grid;grid-template-columns:minmax(152px,188px) minmax(0,1fr);gap:18px 20px;align-items:start}
+.about-deck{grid-area:deck;position:sticky;top:calc(var(--nav) + 24px);z-index:2;display:grid;grid-template-columns:minmax(152px,188px) minmax(0,1fr);gap:18px 20px;align-items:start;width:100%;justify-self:stretch}
 .cd-rack{display:flex;flex-direction:column;gap:8px;padding-top:16px}
 .cd-rack-label{display:flex;align-items:center;min-height:36px;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .cd-pick{
@@ -858,12 +869,21 @@ main,.bridge,.thanks{position:relative;z-index:1}
   .work-stage{grid-template-columns:minmax(0,1.25fr) minmax(270px,340px);gap:20px}
   .work-track{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+@media (max-width:1240px) and (min-width:981px){
+  .about-layout{grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:24px 28px}
+  .who{max-width:400px}
+  .polaroid{width:min(286px,100%)}
+  .hello{font-size:clamp(4rem,6.4vw,5.4rem)}
+  .about-deck{grid-template-columns:minmax(140px,168px) minmax(0,1fr);gap:14px 16px}
+}
 @media (max-width:980px){
   .work-head{grid-template-columns:1fr;align-items:start}
   .work-head p{justify-self:start;text-align:left;max-width:36em}
   .about-layout{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:0}
   .who,.about-deck{position:static;width:auto;max-width:none;justify-self:stretch}
-  .who{order:1;padding-top:8px}
+  .who{order:1;padding-top:8px;max-width:none}
+  .polaroid{width:min(280px,72vw)}
+  .dashi,.dashi:hover{width:148px;margin:22px 0 0}
   .about-deck{order:2;grid-template-columns:1fr;gap:14px}
   .cd-rack{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:0}
   .cd-rack-label{grid-column:1 / -1;min-height:0}
@@ -936,8 +956,9 @@ main,.bridge,.thanks{position:relative;z-index:1}
   .sign-stage{height:240px}
   .cd-player{padding:14px;border-radius:16px;box-shadow:none}
   .hello{font-size:clamp(3rem,14vw,4.2rem)}
-  .polaroid,.polaroid:hover{width:min(170px,52vw);transform:none;transform-origin:center;margin-left:0}
-  .dashi,.dashi:hover{margin:16px 0 0;width:min(120px,38vw);transform:none}
+  .polaroid,.polaroid:hover{width:min(236px,68vw);transform:none;transform-origin:center;margin-left:0}
+  .who .bio,.who .bio.big{max-width:none}
+  .dashi,.dashi:hover{margin:18px 0 0;width:min(148px,42vw);transform:none}
 
   #work{padding-top:36px;padding-bottom:28px;overflow:hidden}
   .work-head{grid-template-columns:1fr;align-items:start}
@@ -983,6 +1004,32 @@ main,.bridge,.thanks{position:relative;z-index:1}
   .cover-slot{width:86vw;max-width:320px;bottom:-22%;opacity:.7}
   .brand small{display:none}
 }
+/* ---------- Chinese typography ---------- */
+html[lang="zh-Hans"] body{line-height:1.75}
+html[lang="zh-Hans"] h1,html[lang="zh-Hans"] h2,html[lang="zh-Hans"] h3{letter-spacing:.01em}
+html[lang="zh-Hans"] em.accent,html[lang="zh-Hans"] .wave,html[lang="zh-Hans"] .polaroid figcaption{font-style:normal}
+html[lang="zh-Hans"] .cover-copy h1{font-size:clamp(2.8rem,6.6vw,5.8rem);line-height:1.12}
+html[lang="zh-Hans"] .cover-sub{font-size:clamp(1.3rem,2.6vw,2.1rem);line-height:1.4;max-width:none}
+html[lang="zh-Hans"] .hello{font-size:clamp(4rem,6.2vw,5.6rem);line-height:1.1;margin:.24em 0 .12em}
+html[lang="zh-Hans"] .who .bio{line-height:1.85}
+html[lang="zh-Hans"] .who .bio.big{font-size:clamp(1.25rem,1.7vw,1.5rem);line-height:1.6}
+html[lang="zh-Hans"] .cd-pick b{font-size:1.05rem;line-height:1.3}
+html[lang="zh-Hans"] .work-head h2{font-size:clamp(2.1rem,4vw,3.6rem);line-height:1.2}
+html[lang="zh-Hans"] .work-chip-name{font-size:.92rem;line-height:1.35;min-height:2.7em}
+html[lang="zh-Hans"] .work-now .title{font-size:1.1rem;max-width:12em}
+html[lang="zh-Hans"] .contact-head{font-size:clamp(2rem,4.6vw,4.2rem);line-height:1.25;max-width:15em}
+html[lang="zh-Hans"] .thanks-stage h2{line-height:1.15;max-width:none}
+@media (max-width:700px){
+  .nav-end{gap:8px}
+  .lang-switch button{min-width:36px;height:34px;padding:0 8px}
+  html[lang="zh-Hans"] .cover-copy h1{font-size:clamp(2.3rem,10vw,3rem);line-height:1.15}
+  html[lang="zh-Hans"] .cover-sub{font-size:clamp(1.05rem,4.6vw,1.35rem)}
+  html[lang="zh-Hans"] .hello{font-size:clamp(2.8rem,13vw,3.8rem)}
+  html[lang="zh-Hans"] .work-head h2{font-size:clamp(1.9rem,8.4vw,2.7rem)}
+  html[lang="zh-Hans"] .work-chip-name{font-size:.82rem}
+  html[lang="zh-Hans"] .contact-head{font-size:clamp(1.6rem,7.4vw,2.4rem)}
+  html[lang="zh-Hans"] .thanks-stage h2{font-size:clamp(2.4rem,12vw,3.6rem)}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .polaroid,.disc-body,.disc-specular,.moon .spin,.moon .orbit-ring,.moon .glint,.wave.is-idle .ch,.work-slot .disc{animation:none;transition:none}
@@ -1020,6 +1067,10 @@ main,.bridge,.thanks{position:relative;z-index:1}
         </div>
       </div>
     </nav>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="false" aria-label="中文">中文</button>
+    </div>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks"><span class="sr">Menu</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -2645,16 +2696,23 @@ const STAR = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.3
 function waveify(el){
   const txt = el.textContent.trim();
   el.textContent = '';
-  el.setAttribute('aria-label', txt);
   el.tabIndex = 0;
-  const chars = [...txt].map(ch => {
-    const s = document.createElement('span');
-    s.className = 'ch';
-    s.setAttribute('aria-hidden','true');
-    s.textContent = ch === ' ' ? '\u00a0' : ch;
-    el.appendChild(s);
-    return s;
-  });
+  let chars = [];
+  const fill = (text) => {
+    chars.forEach(s => s.remove());
+    el.setAttribute('aria-label', text);
+    const first = el.firstChild;
+    chars = [...text].map(ch => {
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.setAttribute('aria-hidden','true');
+      s.textContent = ch === ' ' ? '\u00a0' : ch;
+      el.insertBefore(s, first);
+      return s;
+    });
+  };
+  fill(txt);
+  el.setWaveText = fill;
   [[12,-38],[55,-48],[92,-28],[78,42]].forEach(([x,y],k)=>{
     const sp = document.createElement('span');
     sp.className = 'spark';
@@ -3224,5 +3282,7 @@ function bootDiscs(){
 bootDiscs();
 })();
 </script>
+<script src="i18n.js"></script>
+<script>window.YL_I18N && window.YL_I18N.init();</script>
 </body>
 </html>
