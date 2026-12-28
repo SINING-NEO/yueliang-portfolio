@@ -118,6 +118,20 @@ const ZH = {
 
 /* Contact */
 "03 / Contact":"03 / 联系",
+"Direct message":"私信",
+"Replies by email":"通过邮件回复",
+"Hi, I’m Yue Liang. Leave a note here and I’ll reply.":"你好，我是 Yue Liang。在这里留言，我会回复你。",
+"This opens your email or WhatsApp with the message ready. Nothing is sent until you press send there.":"这会打开你的邮箱或 WhatsApp，并带上写好的留言。在那里按下发送之前，消息不会发出。",
+"Your name":"你的姓名",
+"Your email":"你的邮箱",
+"name@email.com":"name@email.com",
+"Message":"留言",
+"Write a message to Yue Liang":"给 Yue Liang 写一条留言",
+"Send message":"发送留言",
+"Send on WhatsApp":"用 WhatsApp 发送",
+"Add your name, email and message first.":"请先填写姓名、邮箱和留言。",
+"That email address looks incomplete.":"这个邮箱地址看起来不完整。",
+"Your app should open with this message. Press send there and it reaches me.":"应用会打开并带上这条留言。在那里按下发送，我就能收到。",
 "Email":"邮箱",
 "copy":"复制",
 "copied ✓":"已复制 ✓",
@@ -535,7 +549,7 @@ const doText = (node) => {
 };
 
 const doAttrs = (el) => {
-  ['aria-label','alt','title'].forEach(name => {
+  ['aria-label','alt','title','placeholder'].forEach(name => {
     const value = el.getAttribute(name);
     if(!value) return;
     const map = attrState.get(el) || {};
@@ -613,7 +627,7 @@ const apply = (next, save) => {
         else if(r.type === 'attributes' && !skip(r.target)) doAttrs(r.target);
       });
     });
-    observer.observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['aria-label','alt','title']});
+    observer.observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['aria-label','alt','title','placeholder']});
   }
   if(save){ try{ localStorage.setItem(KEY, lang); }catch(_){} }
   dispatchEvent(new Event('resize'));
