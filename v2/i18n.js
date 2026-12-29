@@ -18,9 +18,7 @@ const ZH = {
 "Welcome":"欢迎",
 "drag to spin":"拖动旋转",
 "Interactive moon":"互动月亮",
-"Applied AI & Analytics · Singapore Polytechnic":"应用人工智能与数据分析 · 新加坡理工学院",
-"welcome to":"欢迎来到",
-"my portfolio":"我的作品集",
+"Applied AI & Analytics":"应用人工智能与数据分析",
 "View my work":"查看我的作品",
 "About me":"关于我",
 "Scroll to about":"滚动到关于我",
@@ -63,7 +61,7 @@ const ZH = {
 "02 / Selected work":"02 / 精选作品",
 "What the numbers":"数字",
 "said.":"说了什么。",
-"Drag a project disc onto the platter, or click one, to open its story below.":"把项目唱片拖到唱盘上或直接点击，在下方查看项目故事。",
+"Choose a record to see the problem, the approach, and the results.":"选择一张唱片，了解项目要解决的问题、采用的方法和最终成果。",
 "Filter projects":"筛选项目",
 "All":"全部",
 "Data":"数据",
@@ -77,7 +75,9 @@ const ZH = {
 "Power":"电源",
 "Project turntable platter":"项目唱盘",
 "Drop a disc":"放入唱片",
-"Drag from the crate":"从唱片箱拖入",
+"Drag or click":"拖动或点击",
+"Tap a disc":"轻点唱片",
+"From the crate":"从唱片箱选择",
 "Release to play":"松开即可播放",
 "Drop onto platter":"放到唱盘上",
 "Start or stop the platter":"启动或停止唱盘",
@@ -498,7 +498,7 @@ const translate = (s) => {
   let m;
   if((m = s.match(/^Load (.+)$/))) return '载入 ' + tr(m[1]);
   if((m = s.match(/^Next — (.+)$/))) return '下一个 — ' + tr(m[1]);
-  if((m = s.match(/^(\d+) discs? · drag or click$/))) return m[1] + ' 张唱片 · 拖动或点击';
+  if((m = s.match(/^(\d+) discs?$/))) return m[1] + ' 张唱片';
   if((m = s.match(/^(\d+) \/ (.+) · (Team|Individual)$/))) return m[1] + ' / ' + tr(m[2]) + ' · ' + tr(m[3]);
   return null;
 };
@@ -605,7 +605,7 @@ const apply = (next, save) => {
   const zh = lang === 'zh';
   if(zh) loadFonts();
   document.documentElement.lang = zh ? 'zh-Hans' : 'en';
-  document.title = zh ? 'Yue Liang — 作品集 V2' : titleEn;
+  document.title = zh ? 'Yue Liang — 应用人工智能与数据分析' : titleEn;
   if(desc) desc.content = zh ? 'Yue Liang（Thawdar Lin Wai），新加坡理工学院应用人工智能与数据分析专业学生。收录数据、机器学习和网页项目的作品集。' : descEn;
   if(observer) observer.disconnect();
   walk(document.body);
